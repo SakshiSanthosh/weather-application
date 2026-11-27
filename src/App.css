@@ -1,38 +1,257 @@
-.App {
-  text-align: center;
+/* ==========================================================================
+   Weather App — App.css
+   Light, paper-toned editorial theme. No dark mode.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+
+/* ---------- Design tokens ---------- */
+:root {
+  --paper:        #f5f2ea;
+  --surface:      #fbfaf6;
+  --ink:          #1f2b26;
+  --ink-soft:     #5d6861;
+  --ink-faint:    #9aa097;
+  --line:         #d9d3c4;
+  --accent:       #2e5b4c;
+  --accent-hover: #213f35;
+  --danger:       #a4452c;
+
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body:    'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:    'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --radius: 4px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+html,
+body,
+#root {
+  min-height: 100%;
 }
 
-.App-header {
-  background-color: #282c34;
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Layout ---------- */
+.app {
+  max-width: 560px;
   min-height: 100vh;
+  margin: 0 auto;
+  padding: 72px 24px 88px;
+}
+
+.app > h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 2.25rem;
+  letter-spacing: -0.015em;
+  font-variation-settings: "opsz" 72;
+}
+
+.subtitle {
+  margin: 8px 0 40px;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Search ---------- */
+.search-box {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
 }
 
-.App-link {
-  color: #61dafb;
+.search-box:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(46, 91, 76, 0.16);
 }
 
-@keyframes App-logo-spin {
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  outline: none;
+}
+
+.search-box input::placeholder {
+  color: var(--ink-faint);
+}
+
+.search-box button {
+  padding: 0 22px;
+  border: none;
+  border-left: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease);
+}
+
+.search-box button:hover {
+  background: var(--accent);
+  border-left-color: var(--accent);
+}
+
+.search-box button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+}
+
+/* ---------- Status messages ---------- */
+.message {
+  margin-top: 28px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.error {
+  margin-top: 28px;
+  padding-left: 14px;
+  border-left: 3px solid var(--danger);
+  font-size: 0.95rem;
+  color: var(--danger);
+}
+
+/* ---------- Weather card ---------- */
+.weather-card {
+  margin-top: 44px;
+  padding-top: 24px;
+  border-top: 2px solid var(--ink);
+  animation: rise 0.5s var(--ease) both;
+}
+
+.weather-card > h2 {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.weather-card > h1 {
+  margin: 14px 0 36px;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(4rem, 14vw, 6rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variation-settings: "opsz" 144;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Detail grid ---------- */
+.weather-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--line);
+}
+
+.detail {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail:nth-child(odd) {
+  padding-right: 18px;
+  border-right: 1px solid var(--line);
+}
+
+.detail:nth-child(even) {
+  padding-left: 18px;
+}
+
+.detail p {
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.detail h3 {
+  font-size: 1.4rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* ---------- Motion ---------- */
+@keyframes rise {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(8px);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 480px) {
+  .app {
+    padding: 48px 18px 64px;
+  }
+
+  .app > h1 {
+    font-size: 1.9rem;
+  }
+
+  .search-box button {
+    padding: 0 16px;
+  }
+
+  .detail:nth-child(odd) {
+    padding-right: 12px;
+  }
+
+  .detail:nth-child(even) {
+    padding-left: 12px;
+  }
+
+  .detail h3 {
+    font-size: 1.2rem;
   }
 }
